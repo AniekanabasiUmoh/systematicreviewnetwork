@@ -17,7 +17,9 @@ const NAV = [
   { href: "/academy", label: "Academy" },
   { href: "/resources", label: "Resources" },
   { href: "/impact", label: "Impact" },
-  { href: "/news", label: "News & Events" },
+  { href: "/team", label: "Team" },
+  { href: "/events", label: "Events" },
+  { href: "/news", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -128,7 +130,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-4 xl:gap-6">
             {NAV.map((item) => (
               <li key={item.href}>
                 <Link

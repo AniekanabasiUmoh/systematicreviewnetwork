@@ -79,7 +79,7 @@ export async function middleware(request: NextRequest) {
 }
 
 const PUBLIC_FILTERS: Record<string, readonly string[]> = {
-  "/news": ["view", "type"],
+  "/news": ["view", "type", "category"],
   "/resources": ["category"],
 };
 
@@ -98,6 +98,7 @@ export const config = {
   matcher: [
     { source: "/news", has: [{ type: "query", key: "view" }] },
     { source: "/news", has: [{ type: "query", key: "type" }] },
+    { source: "/news", has: [{ type: "query", key: "category" }] },
     { source: "/resources", has: [{ type: "query", key: "category" }] },
     "/admin/:path*",
     "/account/:path*",

@@ -98,10 +98,7 @@ const resourceDefinitions = {
     publishable: true,
     slugColumn: "slug",
     schema: adminSchemas.events,
-    /* No "/news/events" — there is no index route at that path; /news is the
-       combined events-and-news hub. Revalidating a non-existent path is a
-       silent no-op, which is why the stale entry survived this long. */
-    revalidate: ["/", "/news"],
+    revalidate: ["/", "/events"],
     fields: [
       {
         name: "title",
@@ -203,8 +200,8 @@ const resourceDefinitions = {
     key: "news",
     table: "news",
     labelSingular: "Article",
-    labelPlural: "News",
-    listColumns: ["title", "author", "published_at", "status"],
+    labelPlural: "Blog & news",
+    listColumns: ["title", "category", "author", "published_at", "status"],
     listColumnKinds: { published_at: "datetime", status: "status" },
     searchColumns: ["title", "author"],
     orderBy: { column: "published_at", ascending: false },
@@ -213,6 +210,18 @@ const resourceDefinitions = {
     schema: adminSchemas.news,
     revalidate: ["/", "/news"],
     fields: [
+      {
+        name: "category",
+        label: "Article type",
+        kind: "select",
+        required: true,
+        defaultValue: "news",
+        options: [
+          { value: "news", label: "News" },
+          { value: "call", label: "Call" },
+          { value: "blog", label: "Blog" },
+        ],
+      },
       {
         name: "title",
         label: "Title",
@@ -447,6 +456,18 @@ const resourceDefinitions = {
           { value: "mentor", label: "Mentor" },
           { value: "programmes", label: "Programmes committee" },
           { value: "communications", label: "Communications team" },
+        ],
+      },
+      {
+        name: "is_public",
+        label: "Show on the public team page",
+        kind: "select",
+        required: true,
+        defaultValue: "true",
+        hint: "Choose Hidden to remove this profile from the website without deleting it. You can show it again later.",
+        options: [
+          { value: "true", label: "Visible" },
+          { value: "false", label: "Hidden" },
         ],
       },
       { name: "photo_url", label: "Photo", kind: "image", wide: true },

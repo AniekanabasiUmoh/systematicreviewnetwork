@@ -172,11 +172,11 @@ export default async function EventDetailPage({
         <Container>
           <p className="mb-10">
             <Link
-              href="/news"
+              href="/events"
               className="text-ink hover:text-evidence inline-flex items-center gap-1.5 font-semibold"
             >
               <Icon icon={ArrowRight} size="sm" className="rotate-180" />
-              All news &amp; events
+              All events
             </Link>
           </p>
           <CTABand

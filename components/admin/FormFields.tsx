@@ -20,7 +20,7 @@ export function textValue(value: unknown) {
      they'd render as an empty textarea and the next save would wipe the list. */
   if (Array.isArray(value))
     return value.filter((item) => typeof item === "string").join("\n");
-  return typeof value === "string" || typeof value === "number"
+  return typeof value === "string" || typeof value === "number" || typeof value === "boolean"
     ? String(value)
     : "";
 }

@@ -1,7 +1,8 @@
-import PublicPage from "@/components/public/NewsPage";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { parseFilterKey } from "@/lib/public-filters";
-export { metadata } from "@/components/public/NewsPage";
+import { oldEventHubRedirect } from "@/lib/editorial";
+import { BlogPage } from "@/components/public/BlogPage";
+export { metadata } from "@/components/public/BlogPage";
 
 export const dynamic = "force-static";
 export const revalidate = 300;
@@ -15,7 +16,9 @@ export default async function Page({
   params: Promise<{ filters: string }>;
 }) {
   const { filters: key } = await params;
-  const filters = parseFilterKey(key, ["view", "type"]);
+  const filters = parseFilterKey(key, ["view", "type", "category"]);
   if (!filters) notFound();
-  return <PublicPage filters={filters} />;
+  const destination = oldEventHubRedirect(filters.view, filters.type);
+  if (destination) redirect(destination);
+  return <BlogPage category={filters.category} />;
 }

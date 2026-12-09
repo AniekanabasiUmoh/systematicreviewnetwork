@@ -81,7 +81,7 @@ export default async function NewsArticlePage({
               className="text-ink hover:text-evidence inline-flex items-center gap-1.5 font-semibold"
             >
               <Icon icon={ArrowRight} size="sm" className="rotate-180" />
-              All news &amp; events
+              All articles
             </Link>
           </p>
           <CTABand

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 
 import { Section, Container, Prose } from "@/components/ui/Section";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -8,10 +9,7 @@ import { Thread } from "@/components/ui/Thread";
 import { CTABand } from "@/components/ui/Cards";
 import { getPageBySlug, getMedia } from "@/lib/queries";
 
-/* Sprint 2.2 — About. Story/mission/values from the editable `pages.about`
-   row (rendered through <RichText>), and a partner CTA. ISR 3600s.
-   The leadership preview that used to sit here is hidden — see the comment
-   further down — so this no longer needs team_members at all. */
+/* Story/mission/values come from the editable `pages.about` row. */
 
 export const revalidate = 3600;
 
@@ -43,17 +41,17 @@ export default async function AboutPage() {
       <Section surface="paper">
         <Prose>
           <RichText body={page.body_rich} />
+          <p>
+            <Link href="/team" className="text-ink font-semibold underline underline-offset-4">
+              Meet the SRN team
+            </Link>
+          </p>
         </Prose>
       </Section>
 
       <Container>
         <Thread />
       </Container>
-
-      {/* Leadership preview → full team is hidden while Team is unlinked
-          from nav (bios are still placeholders and the roster structure is
-          unresolved with Fortune). Restore alongside re-adding /team to nav —
-          both were done in the same change and should come back together. */}
 
       {/* Partner CTA. */}
       <Section surface="paper">

@@ -183,7 +183,7 @@ const faq = doc(
   h3("How do I register for an event?"),
   p(
     "Each event has its own page under ",
-    link("News & Events", "/news"),
+    link("Events", "/events"),
     ", with the dates, format, cost, and how many places remain. When registration ",
     "is open you can sign up from that page; if it hasn't opened yet, you can join ",
     "the newsletter to hear the moment it does.",

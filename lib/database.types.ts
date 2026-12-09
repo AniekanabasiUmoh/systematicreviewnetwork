@@ -1042,6 +1042,7 @@ export type Database = {
       };
       news: {
         Row: {
+          category: string;
           id: string;
           title: string;
           slug: string;
@@ -1056,6 +1057,7 @@ export type Database = {
           translations: Json;
         };
         Insert: {
+          category?: string;
           id?: string;
           title: string;
           slug: string;
@@ -1070,6 +1072,7 @@ export type Database = {
           translations?: Json;
         };
         Update: {
+          category?: string;
           id?: string;
           title?: string;
           slug?: string;
@@ -1671,6 +1674,7 @@ export type Database = {
         Row: {
           id: string;
           name: string;
+          is_public: boolean;
           role: string | null;
           photo_url: string | null;
           bio: string | null;
@@ -1685,6 +1689,7 @@ export type Database = {
         Insert: {
           id?: string;
           name: string;
+          is_public?: boolean;
           role?: string | null;
           photo_url?: string | null;
           bio?: string | null;
@@ -1699,6 +1704,7 @@ export type Database = {
         Update: {
           id?: string;
           name?: string;
+          is_public?: boolean;
           role?: string | null;
           photo_url?: string | null;
           bio?: string | null;

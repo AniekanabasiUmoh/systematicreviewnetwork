@@ -17,12 +17,14 @@ const COLUMNS = [
       { href: "/academy", label: "Academy" },
       { href: "/resources", label: "Resources" },
       { href: "/impact", label: "Impact" },
+      { href: "/team", label: "Team" },
     ],
   },
   {
     heading: "Get involved",
     links: [
-      { href: "/news", label: "News & events" },
+      { href: "/events", label: "Events" },
+      { href: "/news", label: "Blog & news" },
       { href: "/partner", label: "Partner with SRN" },
       { href: "/contact", label: "Contact us" },
     ],

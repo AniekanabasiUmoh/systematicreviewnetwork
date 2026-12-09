@@ -49,7 +49,7 @@ const NAV_GROUPS: ReadonlyArray<{ label: string; items: readonly NavItem[] }> =
         { href: "/admin/translations", label: "Translations", icon: Languages },
         { href: "/admin/newsletter-sync", label: "Newsletter sync", icon: Send },
         { href: "/admin/events", label: "Events", icon: Calendar },
-        { href: "/admin/news", label: "News", icon: Newspaper },
+        { href: "/admin/news", label: "Blog & news", icon: Newspaper },
         { href: "/admin/resources", label: "Resources", icon: BookOpen },
       ],
     },

@@ -271,6 +271,7 @@ export async function getTeamMembers() {
   const { data } = await db
     .from("team_members")
     .select("*")
+    .eq("is_public", true)
     .order("sort_order", { ascending: true });
   return data ?? [];
 }
@@ -335,7 +336,7 @@ export function programmeCtaHref(programme: {
     // The Events hub is the source of truth for dates and registration state.
     // A type-filtered link keeps every upcoming webinar visible as new events
     // are published, without copying event data into the programme page.
-    return "/news?type=webinar";
+    return "/events?type=webinar";
   }
   return programme.cta_kind === "partner"
     ? "/partner"

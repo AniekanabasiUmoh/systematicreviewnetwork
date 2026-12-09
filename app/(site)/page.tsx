@@ -385,7 +385,7 @@ export default async function HomePage() {
                 ))}
               </ul>
               <ButtonLink
-                href="/news"
+                href="/events"
                 prefetch={false}
                 variant="secondary"
                 className="mt-8"

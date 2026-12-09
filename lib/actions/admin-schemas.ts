@@ -118,6 +118,7 @@ export const eventSchema = z
   });
 
 export const newsSchema = z.object({
+  category: z.enum(["news", "call", "blog"]).default("news"),
   title: z.string().trim().min(1, "Enter a news title.").max(180),
   slug,
   body_rich: richTextJson,
@@ -299,6 +300,7 @@ export const lessonSchema = z.object({
 
 export const teamSchema = z.object({
   name: z.string().trim().min(1, "Enter a name.").max(160),
+  is_public: z.enum(["true", "false"]).default("true").transform((value) => value === "true"),
   role: optionalText(160),
   photo_url: optionalUrl,
   bio: optionalText(4_000),
