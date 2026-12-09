@@ -3,11 +3,10 @@ import type { Metadata } from "next";
 import { Section, Container } from "@/components/ui/Section";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PersonCard, CTABand } from "@/components/ui/Cards";
-import { Eyebrow } from "@/components/ui/SectionHeader";
 import { getTeamMembers } from "@/lib/queries";
 import type { Database } from "@/lib/database.types";
 
-/* Sprint 2.2 — Team. Grouped by the four §6 groups in a fixed order; within a
+/* Team members are grouped in a fixed order; within a
    group, order comes from sort_order alone (staff-controllable). Headshots are
    greyscale, returning to colour on hover (PersonCard); where a photo is not
    yet uploaded, a labelled placeholder shows rather than a stock face. */
@@ -26,37 +25,13 @@ type Group = Database["public"]["Enums"]["team_group"];
    controls order within each group. */
 /* The six organisation groups are intentionally ordered here so the public
    page remains stable while admins control order within each group. */
-const GROUPS: { key: Group; label: string; blurb: string }[] = [
-  {
-    key: "executive",
-    label: "Executive",
-    blurb: "Leading the network's direction and day-to-day work.",
-  },
-  {
-    key: "scientific",
-    label: "Scientific & advisory committee",
-    blurb: "Guiding method, quality, and the standards behind the training.",
-  },
-  {
-    key: "country_lead",
-    label: "Country leads",
-    blurb: "Anchoring SRN's work in the countries where it happens.",
-  },
-  {
-    key: "mentor",
-    label: "Mentors & facilitators",
-    blurb: "The reviewers who teach the courses and guide live reviews.",
-  },
-  {
-    key: "programmes",
-    label: "Programmes committee",
-    blurb: "Designing the learning pathways, cohorts, and support that make SRN's programmes useful.",
-  },
-  {
-    key: "communications",
-    label: "Communications team",
-    blurb: "Sharing SRN's work, opportunities, and evidence with the wider community.",
-  },
+const GROUPS: { key: Group; label: string }[] = [
+  { key: "executive", label: "Executive" },
+  { key: "scientific", label: "Scientific & advisory committee" },
+  { key: "country_lead", label: "Country leads" },
+  { key: "mentor", label: "Mentors & facilitators" },
+  { key: "programmes", label: "Programmes committee" },
+  { key: "communications", label: "Communications team" },
 ];
 
 /* Every team member currently carries a generated placeholder bio of the form
@@ -84,21 +59,16 @@ export default async function TeamPage() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="Our team"
-        title="A network of reviewers, across many countries."
-        lede="SRN is run by researchers who do this work themselves. The people who teach the courses, guide the reviews, and hold the standards."
-      />
+      <PageHeader title="Systematic Reviews Network team" />
 
-      {GROUPS.map(({ key, label, blurb }, i) => {
+      {GROUPS.map(({ key, label }, i) => {
         const members = byGroup(key);
         if (members.length === 0) return null;
         return (
           <Section key={key} surface={i % 2 === 0 ? "paper" : "mist"}>
             <Container>
-              <Eyebrow>{label}</Eyebrow>
-              <p className="text-slate mt-3 max-w-[52ch]">{blurb}</p>
-              <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+              <h2 className="text-display text-ink text-h3">{label}</h2>
+              <div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
                 {members.map((m) => (
                   <PersonCard
                     key={m.id}
