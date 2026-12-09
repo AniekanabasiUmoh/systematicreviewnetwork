@@ -31,8 +31,13 @@ export default async function AdminResourcePage({
     search: search.q,
     status: search.status,
     page,
+    pageSize: resource.sortColumn && !search.q?.trim() ? 100 : undefined,
   });
-  const body = resource.sortColumn ? (
+  // Saving order renumbers rows from zero; only offer it for the entire list.
+  const canReorder = Boolean(
+    resource.sortColumn && !search.q?.trim() && rows.length > 0 && rows.length === count,
+  );
+  const body = canReorder ? (
     <SortableList
       resource={resource.key}
       initialItems={rows.map((row) => ({
@@ -47,7 +52,9 @@ export default async function AdminResourcePage({
     <>
       <AdminPageHeader
         title={resource.labelPlural}
-        description={`Manage published and draft ${resource.labelPlural.toLowerCase()}.`}
+        description={resource.key === "team"
+          ? "Edit team profiles, photos and bios, or change their display order."
+          : `Manage ${resource.labelPlural.toLowerCase()}.`}
         action={{
           href: `/admin/${resource.key}/new`,
           label: `Add ${resource.labelSingular}`,
@@ -59,7 +66,7 @@ export default async function AdminResourcePage({
         showStatus={Boolean(resource.publishable)}
       />
       {body}
-      {!resource.sortColumn ? (
+      {!canReorder ? (
         <Pagination
           page={page}
           pageSize={pageSize}

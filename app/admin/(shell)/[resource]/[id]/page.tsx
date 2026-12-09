@@ -41,7 +41,9 @@ export default async function EditAdminResourcePage({
         description={
           resource.key === "events"
             ? "Changes are saved automatically as you type. Publish when the event is ready for the public site."
-            : "Changes are saved to the draft copy when you submit the form. Publish only when the content is ready for the public site."
+            : resource.publishable
+              ? "Changes are saved to the draft copy when you submit the form. Publish only when the content is ready for the public site."
+              : "Changes to visible entries appear on the public site after you save."
         }
       />
       <ResourceForm

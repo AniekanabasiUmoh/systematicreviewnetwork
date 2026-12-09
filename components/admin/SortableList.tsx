@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { FormMessage } from "@/components/ui/FormField";
 import { reorderResource } from "@/lib/actions/admin-content";
 import { idle } from "@/lib/actions/types";
@@ -48,15 +48,23 @@ export function SortableList({
               if (from >= 0) move(from, index);
               setDragged(null);
             }}
-            className="border-hairline flex items-center gap-3 border-b px-4 py-3 last:border-b-0"
+            className="border-hairline flex flex-wrap items-center gap-3 border-b px-4 py-3 last:border-b-0"
           >
             <span className="text-slate text-small w-7">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="text-ink text-small flex-1 font-medium">
+            <span className="text-ink text-small min-w-0 flex-1 wrap-break-word font-medium">
               {item.label}
             </span>
-            <div className="flex gap-2">
+            <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+              <ButtonLink
+                href={`/admin/${resource}/${item.id}`}
+                prefetch={false}
+                variant="primary"
+                aria-label={`Edit ${item.label}`}
+              >
+                Edit
+              </ButtonLink>
               <Button
                 type="button"
                 variant="secondary"
@@ -88,7 +96,8 @@ export function SortableList({
           </FormMessage>
         ) : (
           <p className="text-slate text-small">
-            Use Move up and Move down, or drag rows, to change the public order.
+            Select Edit to update a profile or entry. To change the public order,
+            move or drag rows, then select Save order.
           </p>
         )}
         <Button disabled={pending}>{pending ? "Saving…" : "Save order"}</Button>
