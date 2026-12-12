@@ -62,6 +62,7 @@ export function Figure({
   priority = false,
   sizes,
   rounded = true,
+  unoptimized = false,
 }: {
   src: string | null | undefined;
   alt: string;
@@ -73,6 +74,7 @@ export function Figure({
   priority?: boolean;
   sizes?: string;
   rounded?: boolean;
+  unoptimized?: boolean;
 }) {
   if (!src) {
     return (
@@ -95,6 +97,7 @@ export function Figure({
         src={src}
         alt={alt}
         fill
+        unoptimized={unoptimized}
         priority={priority}
         sizes={sizes ?? "(max-width: 768px) 100vw, 50vw"}
         className={`object-cover ${imgClassName}`.trim()}

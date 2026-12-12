@@ -250,6 +250,7 @@ export function PersonCard({
           wildly different conditions still read as one set. */}
       <Figure
         src={photoUrl}
+        unoptimized
         alt={photoUrl ? `${name}` : ""}
         width={800}
         height={800}
